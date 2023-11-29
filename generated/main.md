@@ -1,0 +1,97 @@
+<!--
+Replace this comment with an introduction about the module!
+Text and markdown up here will be preserved over time,
+while the rest of the wiki page is generated from the release process.
+-->
+
+<!-- WARNING: Sections below this comment will be replaced and/or added to automatically. -->
+
+<!-- BEGIN DOCS -->
+# Module Location
+To use this module in your Terraform, use the below source value.
+
+```hcl
+module "main" {
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.0.0"
+
+  # also any inputs for the module (see below)
+}
+```
+
+# Module Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
+| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | ~> 3.0 |
+| <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [azurerm_mssql_database.db](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database) | resource |
+| [azurerm_mssql_server.sqlsrv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server) | resource |
+| [azurerm_private_dns_a_record.sqlsrv_pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
+| [azurerm_private_endpoint.sqlsrv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
+| [azurerm_resource_group.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
+| [random_password.password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
+| [random_string.unique](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) | resource |
+| [azurerm_resource_group.rg](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) | data source |
+| [azurerm_subscription.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/subscription) | data source |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Virtual Network subnet id where private endpoints should be created. | `string` | n/a | yes |
+| <a name="input_admin_username"></a> [admin\_username](#input\_admin\_username) | Admin username for SQL server. Defaults to 'sqlserveradmin'. | `string` | `"sqlserveradmin"` | no |
+| <a name="input_azuread_administrator"></a> [azuread\_administrator](#input\_azuread\_administrator) | n/a | <pre>list(object({<br>    azuread_authentication_only = optional(bool, true)<br>    login_username              = optional(string, "MDIR SQL Admins PIM")<br>    object_id                   = optional(string, "0820ef72-b3ef-4b39-aebd-1d1912ef0df9")<br>    tenant_id                   = optional(string, "f999e2e9-5aa8-467f-9eca-df0d6c4eaf13")<br>  }))</pre> | <pre>[<br>  {<br>    "azuread_authentication_only": true,<br>    "login_username": "MDIR SQL Admins PIM",<br>    "object_id": "0820ef72-b3ef-4b39-aebd-1d1912ef0df9",<br>    "tenant_id": "f999e2e9-5aa8-467f-9eca-df0d6c4eaf13"<br>  }<br>]</pre> | no |
+| <a name="input_create_managed_identity"></a> [create\_managed\_identity](#input\_create\_managed\_identity) | Create system assigned managed identity for SQL server? Defaults to false. | `bool` | `false` | no |
+| <a name="input_create_private_endpoint"></a> [create\_private\_endpoint](#input\_create\_private\_endpoint) | Create private endpoint for the SQL server? Defaults to true. | `bool` | `true` | no |
+| <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group? Defaults to true. | `bool` | `true` | no |
+| <a name="input_databases"></a> [databases](#input\_databases) | Map of objects containing information on databases to be created. | <pre>map(object({<br>    sku_name                    = optional(string),           # Sku name for database. Many possibilities .Defaults to "GP_S_Gen5_1" which means serverless 1 vcore.<br>    min_capacity                = optional(number),           # Minimum capacity for serverless type capacity. Defaults to 0.5.<br>    auto_pause_delay_in_minutes = optional(number),           # Time in minutes after which database is automatically paused. A value of -1 means that automatic pause is disabled. Defaults to 60.<br>    storage_account_type        = optional(string),           # Storage account type for database backup. Possible values are Geo, GeoZone, Local and Zone. Defaults to Local.<br>    license_type                = optional(string),           # License type for hybrid benefit. LicenseIncluded (regular) or BasePrice(Hybrid benefit). Defaults to LicenseIncluded.<br>    collation                   = optional(string),           # Collation for database. Defaults to "Danish_Norwegian_CI_AS".<br>    max_size_gb                 = optional(number),           # Number of gigabytes database size. Defaults to 50.<br>    capacity_unit               = optional(string),           # The capacity unit for database. Either Serverless or Provisioned. Only applicable if using vCore server type. Defaults to Serverless.<br>    creation_source_database_id = optional(string),           # The resource ID of the source database if create_mode is not Default. Defaults to null.<br>    create_mode                 = optional(string, "Default") # The creation mode of the database. Defaults to Default.<br>    restore_point_in_time       = optional(string),           # The point in time to restore from if create_mode is PointInTimeRestore. Defaults to null.<br>    long_term_retention_policy = optional(object({<br>      monthly_retention = optional(string) # See own comment below<br>      week_of_year      = optional(number) # See own comment below<br>      weekly_retention  = optional(string) # See own comment below<br>      yearly_retention  = optional(string) # See own comment below<br>    }))<br>    short_term_retention_policy = optional(object({<br>      backup_interval_in_hours = optional(number) # See own comment below<br>      retention_days           = optional(number) # See own comment below<br>    }))<br>    })<br>  )</pre> | <pre>{<br>  "defaultdb": {}<br>}</pre> | no |
+| <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | Resource Group Name where DNS zone is located. | `string` | `"p-dns-pri"` | no |
+| <a name="input_location"></a> [location](#input\_location) | Location for all resources involved. | `string` | `"norwayeast"` | no |
+| <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version the SQL server supports. Valid values 1.0, 1.1, 1.2. Defaults to 1.2 (preferred). | `string` | `"1.2"` | no |
+| <a name="input_password_length"></a> [password\_length](#input\_password\_length) | Length of password for SQL server. Defaults to 16. | `number` | `16` | no |
+| <a name="input_publicly_available"></a> [publicly\_available](#input\_publicly\_available) | Should SQL server be publicly available? Defaults to false. | `bool` | `false` | no |
+| <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource Group Name where resources should be placed. Defaults to auto-generated name for creating rg. | `string` | `null` | no |
+| <a name="input_server_name"></a> [server\_name](#input\_server\_name) | Name of the SQL server. Defaults to auto-generated name. | `string` | `null` | no |
+| <a name="input_transparent_data_encryption_key_vault_key_id"></a> [transparent\_data\_encryption\_key\_vault\_key\_id](#input\_transparent\_data\_encryption\_key\_vault\_key\_id) | The Key Vault Key ID to use for Transparent Data Encryption. Defaults to null. | `string` | `null` | no |
+| <a name="input_unique"></a> [unique](#input\_unique) | Provide a unique string if you want to use an already generated one. | `string` | `null` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_private_ip"></a> [private\_ip](#output\_private\_ip) | The database private IP if created. |
+| <a name="output_server"></a> [server](#output\_server) | The SQL Server resource |
+<!-- END_TF_DOCS -->
+<!-- END DOCS -->
+
+
+# Changelog
+<!-- CHANGELOG MARKER -->
+## 1.0.0 (2023-11-29)
+* PR [#1](https://github.com/miljodir/terraform-azurerm-sql-server/pull/1) - Create v1 tag
+
+```
+Create v1 tag of existing module
+```
+
