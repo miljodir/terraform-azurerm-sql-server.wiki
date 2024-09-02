@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.0.5"
 
   # also any inputs for the module (see below)
 }
@@ -26,15 +26,15 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.0, < 5.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
-| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | ~> 3.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
+| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | >= 3.0, < 5.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 
 ## Modules
@@ -46,6 +46,7 @@ No modules.
 | Name | Type |
 |------|------|
 | [azurerm_mssql_database.db](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database) | resource |
+| [azurerm_mssql_firewall_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_firewall_rule) | resource |
 | [azurerm_mssql_server.sqlsrv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server) | resource |
 | [azurerm_private_dns_a_record.sqlsrv_pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
 | [azurerm_private_endpoint.sqlsrv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
@@ -67,6 +68,7 @@ No modules.
 | <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group? Defaults to true. | `bool` | `true` | no |
 | <a name="input_databases"></a> [databases](#input\_databases) | Map of objects containing information on databases to be created. | <pre>map(object({<br>    sku_name                    = optional(string),           # Sku name for database. Many possibilities .Defaults to "GP_S_Gen5_1" which means serverless 1 vcore.<br>    min_capacity                = optional(number),           # Minimum capacity for serverless type capacity. Defaults to 0.5.<br>    auto_pause_delay_in_minutes = optional(number),           # Time in minutes after which database is automatically paused. A value of -1 means that automatic pause is disabled. Defaults to 60.<br>    storage_account_type        = optional(string),           # Storage account type for database backup. Possible values are Geo, GeoZone, Local and Zone. Defaults to Local.<br>    license_type                = optional(string),           # License type for hybrid benefit. LicenseIncluded (regular) or BasePrice(Hybrid benefit). Defaults to LicenseIncluded.<br>    collation                   = optional(string),           # Collation for database. Defaults to "Danish_Norwegian_CI_AS".<br>    max_size_gb                 = optional(number),           # Number of gigabytes database size. Defaults to 50.<br>    capacity_unit               = optional(string),           # The capacity unit for database. Either Serverless or Provisioned. Only applicable if using vCore server type. Defaults to Serverless.<br>    creation_source_database_id = optional(string),           # The resource ID of the source database if create_mode is not Default. Defaults to null.<br>    create_mode                 = optional(string, "Default") # The creation mode of the database. Defaults to Default.<br>    restore_point_in_time       = optional(string),           # The point in time to restore from if create_mode is PointInTimeRestore. Defaults to null.<br>    long_term_retention_policy = optional(object({<br>      monthly_retention = optional(string) # See own comment below<br>      week_of_year      = optional(number) # See own comment below<br>      weekly_retention  = optional(string) # See own comment below<br>      yearly_retention  = optional(string) # See own comment below<br>    }))<br>    short_term_retention_policy = optional(object({<br>      backup_interval_in_hours = optional(number) # See own comment below<br>      retention_days           = optional(number) # See own comment below<br>    }))<br>    })<br>  )</pre> | <pre>{<br>  "defaultdb": {}<br>}</pre> | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | Resource Group Name where DNS zone is located. | `string` | `"p-dns-pri"` | no |
+| <a name="input_firewall_rules"></a> [firewall\_rules](#input\_firewall\_rules) | Map of objects containing information on firewall rules to be created. | <pre>map(object({<br>    start_ip_address = optional(string)<br>    end_ip_address   = optional(string)<br>  }))</pre> | `{}` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location for all resources involved. | `string` | `"norwayeast"` | no |
 | <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version the SQL server supports. Valid values 1.0, 1.1, 1.2. Defaults to 1.2 (preferred). | `string` | `"1.2"` | no |
 | <a name="input_password_length"></a> [password\_length](#input\_password\_length) | Length of password for SQL server. Defaults to 16. | `number` | `16` | no |
@@ -88,10 +90,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.0.5 (2024-09-02)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-sql-server/pull/3) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
+
+```
+Preparation for 4.0 upgrade
+```
+
 ## 1.0.0 (2023-11-29)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-sql-server/pull/1) - Create v1 tag
 
 ```
 Create v1 tag of existing module
 ```
-
