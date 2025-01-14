@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.0.5"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -48,6 +48,7 @@ No modules.
 | [azurerm_mssql_database.db](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database) | resource |
 | [azurerm_mssql_firewall_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_firewall_rule) | resource |
 | [azurerm_mssql_server.sqlsrv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server) | resource |
+| [azurerm_mssql_virtual_network_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_virtual_network_rule) | resource |
 | [azurerm_private_dns_a_record.sqlsrv_pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
 | [azurerm_private_endpoint.sqlsrv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_resource_group.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
@@ -77,6 +78,7 @@ No modules.
 | <a name="input_server_name"></a> [server\_name](#input\_server\_name) | Name of the SQL server. Defaults to auto-generated name. | `string` | `null` | no |
 | <a name="input_transparent_data_encryption_key_vault_key_id"></a> [transparent\_data\_encryption\_key\_vault\_key\_id](#input\_transparent\_data\_encryption\_key\_vault\_key\_id) | The Key Vault Key ID to use for Transparent Data Encryption. Defaults to null. | `string` | `null` | no |
 | <a name="input_unique"></a> [unique](#input\_unique) | Provide a unique string if you want to use an already generated one. | `string` | `null` | no |
+| <a name="input_virtual_network_rules"></a> [virtual\_network\_rules](#input\_virtual\_network\_rules) | Map of objects containing information on virtual network rules to be created. A service endpoint for Microsoft.Sql is required at the target subnet. | <pre>map(object({<br>    subnet_id = optional(string)<br>  }))</pre> | `{}` | no |
 
 ## Outputs
 
@@ -90,6 +92,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.0 (2025-01-14)
+* PR [#5](https://github.com/miljodir/terraform-azurerm-sql-server/pull/5) - Add optional block for virtual network rules
+
+```
+Add support for 0-n azurerm_mssql_virtual_network_rule
+```
+
 ## 1.0.5 (2024-09-02)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-sql-server/pull/3) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
 
