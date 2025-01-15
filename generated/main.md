@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.1"
 
   # also any inputs for the module (see below)
 }
@@ -92,6 +92,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.1 (2025-01-15)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-sql-server/pull/6) - ignore changes to private_dns_zone_group
+
+```
+ignore changes to private_dns_zone_group in private endpoint resources
+```
+
 ## 1.1.0 (2025-01-14)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-sql-server/pull/5) - Add optional block for virtual network rules
 
