@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.2"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -39,13 +39,16 @@ module "main" {
 
 ## Modules
 
-No modules.
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_network_vars"></a> [network\_vars](#module\_network\_vars) | git@github.com:miljodir/cp-shared.git//modules/public_nw_ips | public_nw_ips/v1 |
 
 ## Resources
 
 | Name | Type |
 |------|------|
 | [azurerm_mssql_database.db](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database) | resource |
+| [azurerm_mssql_firewall_rule.known_pips](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_firewall_rule) | resource |
 | [azurerm_mssql_firewall_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_firewall_rule) | resource |
 | [azurerm_mssql_server.sqlsrv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server) | resource |
 | [azurerm_mssql_virtual_network_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_virtual_network_rule) | resource |
@@ -92,6 +95,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.0 (2025-01-28)
+* PR [#7](https://github.com/miljodir/terraform-azurerm-sql-server/pull/7) - Ensure SQL Servers prefixed "d-" get some automatic openings
+
+```
+This will require whoever is running terraform init to also have access to the repository containing the IPs which are to be whitelisted.
+The idea is that SQL Servers prefixed "d-" get some automatic firewall openings from certain public IPs.
+```
+
 ## 1.1.2 (2025-01-28)
 * PR [#8](https://github.com/miljodir/terraform-azurerm-sql-server/pull/8) - Add lifecycle block to ignore changes for ttl and tags in private DNS…
 
