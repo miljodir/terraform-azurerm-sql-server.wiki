@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.1"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.1.2"
 
   # also any inputs for the module (see below)
 }
@@ -92,6 +92,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.2 (2025-01-28)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-sql-server/pull/8) - Add lifecycle block to ignore changes for ttl and tags in private DNS…
+
+```
+Add lifecycle block to ignore changes for ttl and tags in private DNS
+```
+
 ## 1.1.1 (2025-01-15)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-sql-server/pull/6) - ignore changes to private_dns_zone_group
 
