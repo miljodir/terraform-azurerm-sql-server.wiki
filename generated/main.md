@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -34,7 +34,6 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
-| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | >= 3.0, < 5.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 
 ## Modules
@@ -52,7 +51,6 @@ module "main" {
 | [azurerm_mssql_firewall_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_firewall_rule) | resource |
 | [azurerm_mssql_server.sqlsrv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server) | resource |
 | [azurerm_mssql_virtual_network_rule.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_virtual_network_rule) | resource |
-| [azurerm_private_dns_a_record.sqlsrv_pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
 | [azurerm_private_endpoint.sqlsrv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_resource_group.sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [random_password.password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
@@ -95,6 +93,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2025-02-04)
+* PR [#9](https://github.com/miljodir/terraform-azurerm-sql-server/pull/9) - removes dns record from module
+
+```
+removes dns record from module
+```
+
 ## 1.2.0 (2025-01-28)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-sql-server/pull/7) - Ensure SQL Servers prefixed "d-" get some automatic openings
 
