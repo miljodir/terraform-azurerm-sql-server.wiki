@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.3.1"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.3.2"
 
   # also any inputs for the module (see below)
 }
@@ -93,6 +93,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.2 (2025-04-03)
+* PR [#11](https://github.com/miljodir/terraform-azurerm-sql-server/pull/11) - Ensure prod databases have geo redundant backup
+
+```
+Ensure prod databases have geo redundant backup by default
+```
+
 ## 1.3.1 (2025-03-24)
 * PR [#10](https://github.com/miljodir/terraform-azurerm-sql-server/pull/10) - Do not set auto pause unless serverless
 
