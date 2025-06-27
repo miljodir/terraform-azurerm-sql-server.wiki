@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.3.2"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.3.3"
 
   # also any inputs for the module (see below)
 }
@@ -70,6 +70,7 @@ module "main" {
 | <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group? Defaults to true. | `bool` | `true` | no |
 | <a name="input_databases"></a> [databases](#input\_databases) | Map of objects containing information on databases to be created. | <pre>map(object({<br>    sku_name                    = optional(string),           # Sku name for database. Many possibilities .Defaults to "GP_S_Gen5_1" which means serverless 1 vcore.<br>    min_capacity                = optional(number),           # Minimum capacity for serverless type capacity. Defaults to 0.5.<br>    auto_pause_delay_in_minutes = optional(number),           # Time in minutes after which database is automatically paused. A value of -1 means that automatic pause is disabled. Defaults to 60.<br>    storage_account_type        = optional(string),           # Storage account type for database backup. Possible values are Geo, GeoZone, Local and Zone. Defaults to Local.<br>    license_type                = optional(string),           # License type for hybrid benefit. LicenseIncluded (regular) or BasePrice(Hybrid benefit). Defaults to LicenseIncluded.<br>    collation                   = optional(string),           # Collation for database. Defaults to "Danish_Norwegian_CI_AS".<br>    max_size_gb                 = optional(number),           # Number of gigabytes database size. Defaults to 50.<br>    capacity_unit               = optional(string),           # The capacity unit for database. Either Serverless or Provisioned. Only applicable if using vCore server type. Defaults to Serverless.<br>    creation_source_database_id = optional(string),           # The resource ID of the source database if create_mode is not Default. Defaults to null.<br>    create_mode                 = optional(string, "Default") # The creation mode of the database. Defaults to Default.<br>    restore_point_in_time       = optional(string),           # The point in time to restore from if create_mode is PointInTimeRestore. Defaults to null.<br>    long_term_retention_policy = optional(object({<br>      monthly_retention = optional(string) # See own comment below<br>      week_of_year      = optional(number) # See own comment below<br>      weekly_retention  = optional(string) # See own comment below<br>      yearly_retention  = optional(string) # See own comment below<br>    }))<br>    short_term_retention_policy = optional(object({<br>      backup_interval_in_hours = optional(number) # See own comment below<br>      retention_days           = optional(number) # See own comment below<br>    }))<br>    })<br>  )</pre> | <pre>{<br>  "defaultdb": {}<br>}</pre> | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | Resource Group Name where DNS zone is located. | `string` | `"p-dns-pri"` | no |
+| <a name="input_express_vulnerability_assessment_enabled"></a> [express\_vulnerability\_assessment\_enabled](#input\_express\_vulnerability\_assessment\_enabled) | Enable Express Vulnerability Assessment for SQL server? Defaults to false. | `bool` | `false` | no |
 | <a name="input_firewall_rules"></a> [firewall\_rules](#input\_firewall\_rules) | Map of objects containing information on firewall rules to be created. | <pre>map(object({<br>    start_ip_address = optional(string)<br>    end_ip_address   = optional(string)<br>  }))</pre> | `{}` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location for all resources involved. | `string` | `"norwayeast"` | no |
 | <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version the SQL server supports. Valid values 1.0, 1.1, 1.2. Defaults to 1.2 (preferred). | `string` | `"1.2"` | no |
@@ -93,6 +94,14 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.3 (2025-06-27)
+* PR [#12](https://github.com/miljodir/terraform-azurerm-sql-server/pull/12) - Enable express vuln assessment by default if prod
+
+```
+Avoids issues with "changes made outside terraform"
+Feature seems to require Defender for SQL enabled at the subscription level to work
+```
+
 ## 1.3.2 (2025-04-03)
 * PR [#11](https://github.com/miljodir/terraform-azurerm-sql-server/pull/11) - Ensure prod databases have geo redundant backup
 
