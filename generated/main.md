@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.5.0"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.5.1"
 
   # also any inputs for the module (see below)
 }
@@ -99,6 +99,15 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.1 (2026-06-03)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-sql-server/pull/18) - admin password cannot be set if has been true
+
+```
+Avoiding issues in edge cases where re-enabling local SQL auth
+
+`administrator_login_password` cannot be changed once `azuread_administrator.0.azuread_authentication_only = true`
+```
+
 ## 1.5.0 (2026-06-03)
 * PR [#19](https://github.com/miljodir/terraform-azurerm-sql-server/pull/19) - Add output for script to run
 
