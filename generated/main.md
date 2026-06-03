@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.4.2"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.5.0"
 
   # also any inputs for the module (see below)
 }
@@ -88,6 +88,7 @@ module "main" {
 
 | Name | Description |
 |------|-------------|
+| <a name="output_access_script"></a> [access\_script](#output\_access\_script) | The script to grant your application access the database. This is currently done manually by a member of the SQL Server's Entra group admins. The group name not necessarily correct for your situation |
 | <a name="output_elastic_pool"></a> [elastic\_pool](#output\_elastic\_pool) | The SQL elastic pool resource when created. |
 | <a name="output_elastic_pool_id"></a> [elastic\_pool\_id](#output\_elastic\_pool\_id) | The SQL elastic pool resource ID when created. |
 | <a name="output_private_ip"></a> [private\_ip](#output\_private\_ip) | The database private IP if created. |
@@ -98,6 +99,15 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.0 (2026-06-03)
+* PR [#19](https://github.com/miljodir/terraform-azurerm-sql-server/pull/19) - Add output for script to run
+
+```
+Adds SQL output which needs to be run to grant access.
+The group name will not always be correct, especially if using managed identity.
+In some cases db_owner will not be required (depends on how migrations are run)
+```
+
 ## 1.4.2 (2026-05-01)
 * PR [#16](https://github.com/miljodir/terraform-azurerm-sql-server/pull/16) - db: ignore changes to enclave_type
 
