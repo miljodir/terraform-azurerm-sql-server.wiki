@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.5.1"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.6.0"
 
   # also any inputs for the module (see below)
 }
@@ -26,14 +26,14 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9, < 2.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0, < 5.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0, < 6.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0, < 5.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0, < 6.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 
 ## Modules
@@ -99,6 +99,14 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.0 (2026-07-29)
+* PR [#20](https://github.com/miljodir/terraform-azurerm-sql-server/pull/20) - Multi-repo update: support azurerm 5.0
+
+```
+Upgrades the module's constraints to work with azurerm 5.0
+Fixes breaking changes in the upgrade (if any)
+```
+
 ## 1.5.1 (2026-06-03)
 * PR [#18](https://github.com/miljodir/terraform-azurerm-sql-server/pull/18) - admin password cannot be set if has been true
 
