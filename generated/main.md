@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.6.1"
+  source = "git@github.com:miljodir/terraform-azurerm-sql-server?ref=1.6.2"
 
   # also any inputs for the module (see below)
 }
@@ -40,7 +40,7 @@ module "main" {
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_elastic_pool"></a> [elastic\_pool](#module\_elastic\_pool) | git::https://github.com/Azure/terraform-azurerm-avm-res-sql-server.git//modules/elasticpool | v0.2.0 |
+| <a name="module_elastic_pool"></a> [elastic\_pool](#module\_elastic\_pool) | git::https://github.com/miljodir/terraform-azurerm-avm-res-sql-server.git//modules/elasticpool | v1.1.0 |
 | <a name="module_network_vars"></a> [network\_vars](#module\_network\_vars) | git@github.com:miljodir/cp-shared.git//modules/public_nw_ips | public_nw_ips/v1 |
 
 ## Resources
@@ -99,6 +99,15 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.2 (2026-11-23)
+* PR [#24](https://github.com/miljodir/terraform-azurerm-sql-server/pull/24) - Use AzureRM 5 compatible elastic pool fork
+
+```
+Use the SQL elastic pool fork v1.1.0, compatible with AzureRM 4.31+ and 5.x.
+
+The reason for using the fork is that the upstream submodule is locked on 4.x provider.
+```
+
 ## 1.6.1 (2026-11-18)
 * PR [#22](https://github.com/miljodir/terraform-azurerm-sql-server/pull/22) - Fix omitted and null SQL database defaults
 
